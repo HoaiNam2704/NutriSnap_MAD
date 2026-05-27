@@ -63,8 +63,10 @@ public abstract class BaseMealFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Dùng chung một controller cho toàn bộ màn bữa ăn để gom logic thêm/xóa/lưu/nhận diện món.
         mealController = new MealController();
 
+        // Launcher này xử lý kết quả sau khi chụp ảnh từ camera xong.
         cameraLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
@@ -76,6 +78,7 @@ public abstract class BaseMealFragment extends Fragment {
                 }
         );
 
+            // Launcher này nhận ảnh từ thư viện để đưa vào bước phân tích món ăn.
         galleryLauncher = registerForActivityResult(
                 new ActivityResultContracts.GetContent(),
                 uri -> {
@@ -87,6 +90,7 @@ public abstract class BaseMealFragment extends Fragment {
     }
 
     protected void setupBaseViews(View view) {
+        // Các màn breakfast/lunch/dinner/snacks dùng chung cùng một bộ nút điều hướng và thao tác.
         ImageView btnBack = view.findViewById(R.id.btn_back);
         ImageView btnScan = view.findViewById(R.id.btn_scan);
         Button btnSave = view.findViewById(R.id.btn_save_meal);
@@ -104,12 +108,14 @@ public abstract class BaseMealFragment extends Fragment {
             btnSave.setOnClickListener(v -> saveMeal());
         }
 
+        // Luôn render lại danh sách hiện tại trước, sau đó mới tải dữ liệu đã lưu từ Firestore nếu cần.
         displayCurrentFoods();
 
         if (!isLoadedFromDB) {
             loadExistingMeals();
         }
 
+        // Nhận món mới từ màn phân tích ảnh và thêm ngay vào danh sách hiển thị.
         getParentFragmentManager().setFragmentResultListener("add_food_request", this, (requestKey, bundle) -> {
             String name = bundle.getString("food_name");
             int kcal = bundle.getInt("food_kcal");
@@ -128,6 +134,7 @@ public abstract class BaseMealFragment extends Fragment {
         if (layoutFoodList == null) return;
         layoutFoodList.removeAllViews();
 
+        // currentFoodList là danh sách logic; mỗi lần render lại phải tạo lại view tương ứng.
         List<FoodItem> itemsToDisplay = new ArrayList<>(currentFoodList);
         currentFoodList.clear();
 
@@ -150,6 +157,7 @@ public abstract class BaseMealFragment extends Fragment {
         String userId = FirebaseAuth.getInstance().getUid();
         if (userId == null) return;
 
+        // Chỉ tải dữ liệu của ngày hiện tại và đúng loại bữa đang mở.
         String date = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
         mealController.getMealsByType(userId, date, getMealType(), new MealController.OnMealsLoadedListener() {
             @Override
@@ -192,6 +200,7 @@ public abstract class BaseMealFragment extends Fragment {
     protected void addFoodToUI(FoodItem foodItem, Uri imageUri, MealRecord parentMeal) {
         if (layoutFoodList == null) return;
 
+        // Nếu món chưa có trong danh sách logic thì thêm để tránh render trùng.
         if (!currentFoodList.contains(foodItem)) {
             currentFoodList.add(foodItem);
         }
@@ -218,6 +227,7 @@ public abstract class BaseMealFragment extends Fragment {
         }
 
         btnDelete.setOnClickListener(v -> {
+            // Nếu món đến từ database thì phải xóa trên Firestore, còn món mới thêm tạm thì xóa tại UI.
             showDeleteConfirmationDialog(() -> {
                 if (parentMeal != null && parentMeal.getId() != null) {
                     deleteMealFromFirestore(parentMeal, foodItem, itemView);
@@ -230,6 +240,7 @@ public abstract class BaseMealFragment extends Fragment {
         });
 
         itemView.setOnClickListener(v -> {
+            // Chuyển sang màn phân tích để chỉnh tên, số lượng và macro của món đã thêm.
             Bundle args = new Bundle();
             args.putString("food_name", foodItem.getName());
             args.putInt("food_kcal", (int) foodItem.getCalories());
@@ -251,6 +262,7 @@ public abstract class BaseMealFragment extends Fragment {
         String userId = FirebaseAuth.getInstance().getUid();
         if (userId == null) return;
 
+        // Xóa theo ngày hiện tại vì meal đang được quản lý theo từng ngày.
         String date = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
 
         mealController.deleteMeal(userId, date, meal, new MealCallback() {
@@ -278,7 +290,7 @@ public abstract class BaseMealFragment extends Fragment {
     }
 
     protected void saveMeal() {
-        // Lọc ra các món ăn mới chưa có trong database
+        // Chỉ lưu những món mới chưa tồn tại trong database để tránh ghi đè hoặc nhân bản dữ liệu.
         List<FoodItem> foodsToSave = new ArrayList<>();
         for (FoodItem food : currentFoodList) {
             if (!existingFoods.contains(food)) {
@@ -297,9 +309,8 @@ public abstract class BaseMealFragment extends Fragment {
             return;
         }
 
+        // MealRecord này chỉ đại diện cho phần món mới vừa được thêm từ UI.
         String date = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
-
-        // Tạo MealRecord chỉ chứa các món mới
         MealRecord mealRecord = new MealRecord(getMealType(), System.currentTimeMillis(), foodsToSave);
 
         ProgressDialog progressDialog = new ProgressDialog(getContext());
@@ -332,6 +343,7 @@ public abstract class BaseMealFragment extends Fragment {
     }
 
     private void showImageSourceDialog() {
+        // Cho người dùng chọn đầu vào ảnh từ camera hoặc thư viện.
         String[] options = {"Chụp ảnh", "Chọn từ thư viện"};
         new AlertDialog.Builder(requireContext())
                 .setTitle("Chọn ảnh thực đơn")
@@ -346,6 +358,7 @@ public abstract class BaseMealFragment extends Fragment {
     }
 
     private void openCamera() {
+        // Tạo intent camera và chuẩn bị file đầu ra để hệ thống ghi ảnh trực tiếp vào đó.
         Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         File photoFile = null;
         try {
@@ -368,6 +381,7 @@ public abstract class BaseMealFragment extends Fragment {
     }
 
     private File createImageFile() throws IOException {
+        // File tạm nằm trong thư mục ảnh riêng của app để không cần xin quyền ghi bộ nhớ ngoài.
         String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(new Date());
         String imageFileName = "NutriSnap_" + timeStamp + "_";
         File storageDir = requireContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
@@ -377,6 +391,7 @@ public abstract class BaseMealFragment extends Fragment {
     }
 
     private void analyzeImage(Uri uri) {
+        // Sao chép ảnh về file cục bộ rồi đưa sang controller AI để nhận diện món ăn.
         ProgressDialog progressDialog = new ProgressDialog(getContext());
         progressDialog.setMessage("Đang nhận diện món ăn...");
         progressDialog.setCancelable(false);
@@ -408,6 +423,7 @@ public abstract class BaseMealFragment extends Fragment {
     }
 
     private File getFileFromUri(Uri uri) throws IOException {
+        // Chuyển URI từ gallery/content provider sang file thật để model AI có thể đọc.
         String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(new Date());
         File storageDir = requireContext().getCacheDir();
         File tempFile = File.createTempFile("Picked_" + timeStamp + "_", ".jpg", storageDir);
@@ -425,6 +441,7 @@ public abstract class BaseMealFragment extends Fragment {
     }
 
     protected void onImageAnalyzed(View view, Uri imageUri, MealRecord mealRecord) {
+        // Sau khi AI trả về mealRecord, lấy món đầu tiên làm dữ liệu khởi tạo cho màn phân tích.
         Bundle args = new Bundle();
         args.putParcelable("image_uri", imageUri);
         if (mealRecord.getFoods() != null && !mealRecord.getFoods().isEmpty()) {
@@ -439,6 +456,7 @@ public abstract class BaseMealFragment extends Fragment {
     }
 
     protected void showDeleteConfirmationDialog(Runnable onConfirm) {
+        // Dialog xác nhận xóa để tránh xóa nhầm món ăn đã thêm.
         Dialog dialog = new Dialog(requireContext());
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(R.layout.dialog_delete_confirmation);

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Màn thông báo cho phép đặt nhắc nhở mới và xem lịch sử nhắc nhở / thông báo hệ thống. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -6,6 +7,7 @@
     android:background="#F4F5F7"
     android:orientation="vertical">
 
+    <!-- Thanh tiêu đề với nút quay lại và tên màn hình. -->
     <RelativeLayout
         android:id="@+id/header_notification"
         android:layout_width="match_parent"
@@ -33,6 +35,7 @@
             android:textStyle="bold" />
     </RelativeLayout>
 
+    <!-- Nội dung dài được cuộn trong NestedScrollView để tránh tràn màn hình. -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -44,7 +47,7 @@
             android:orientation="vertical"
             android:paddingBottom="20dp">
 
-            <!-- Phần cài đặt nhắc nhở -->
+            <!-- Phần cài đặt nhắc nhở mới. -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -125,7 +128,7 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Lịch sử Cài đặt Hẹn -->
+            <!-- Lịch sử cài đặt hẹn cá nhân, có thể ẩn/hiện bằng header. -->
             <LinearLayout
                 android:id="@+id/layout_history_reminder_header"
                 android:layout_width="match_parent"
@@ -159,7 +162,7 @@
                 android:paddingHorizontal="16dp"
                 android:nestedScrollingEnabled="false"/>
 
-            <!-- Lịch sử Thông báo Hệ thống -->
+            <!-- Lịch sử thông báo hệ thống tách biệt với nhắc nhở người dùng tạo. -->
             <LinearLayout
                 android:id="@+id/layout_history_system_header"
                 android:layout_width="match_parent"

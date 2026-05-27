@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Màn hình profile chính hiển thị thông tin cá nhân và các mục cài đặt. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -8,11 +9,13 @@
     android:paddingBottom="90dp"
     android:scrollbars="none">
 
+    <!-- Container dọc của toàn bộ nội dung profile. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Header màu xanh ở phía trên cùng. -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="140dp"
@@ -20,6 +23,7 @@
             android:paddingHorizontal="20dp"
             android:paddingTop="30dp">
 
+            <!-- Logo ứng dụng ở góc trái của header. -->
             <ImageView
                 android:layout_width="45dp"
                 android:layout_height="45dp"
@@ -27,6 +31,7 @@
                 android:src="@drawable/ic_logo"
                 app:tint="@color/white" />
 
+            <!-- Tiêu đề trang profile. -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -37,6 +42,7 @@
                 android:textStyle="bold" />
         </RelativeLayout>
 
+        <!-- Thẻ chứa thông tin cá nhân để vào màn chỉnh sửa profile. -->
         <androidx.cardview.widget.CardView
             android:id="@+id/card_profile_info"
             android:layout_width="match_parent"
@@ -50,11 +56,13 @@
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground">
 
+            <!-- Bố cục bên trong card profile. -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="20dp">
 
+                <!-- Khung avatar hình tròn. -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/card_avatar"
                     android:layout_width="65dp"
@@ -63,6 +71,7 @@
                     app:cardCornerRadius="32.5dp"
                     app:cardElevation="0dp">
 
+                    <!-- Ảnh avatar hiện tại của user. -->
                     <ImageView
                         android:id="@+id/img_avatar"
                         android:layout_width="match_parent"
@@ -70,6 +79,7 @@
                         android:scaleType="centerCrop"
                         android:src="@drawable/img_avatar_placeholder" /> </androidx.cardview.widget.CardView>
 
+                <!-- Cụm text hiển thị tên, email, weight, height. -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -78,6 +88,7 @@
                     android:layout_toEndOf="@id/card_avatar"
                     android:orientation="vertical">
 
+                    <!-- Tên người dùng. -->
                     <TextView
                         android:id="@+id/tv_profile_name"
                         android:layout_width="wrap_content"
@@ -87,6 +98,7 @@
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
+                    <!-- Email tài khoản. -->
                     <TextView
                         android:id="@+id/tv_profile_email"
                         android:layout_width="wrap_content"
@@ -97,6 +109,7 @@
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
+                    <!-- Cân nặng hiện tại. -->
                     <TextView
                         android:id="@+id/tv_profile_weight"
                         android:layout_width="wrap_content"
@@ -107,6 +120,7 @@
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
+                    <!-- Chiều cao hiện tại. -->
                     <TextView
                         android:id="@+id/tv_profile_height"
                         android:layout_width="wrap_content"
@@ -118,6 +132,7 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
+                <!-- Icon mũi tên ở cuối card để gợi ý có thể bấm vào. -->
                 <ImageView
                     android:layout_width="16dp"
                     android:layout_height="16dp"
@@ -128,6 +143,7 @@
             </RelativeLayout>
         </androidx.cardview.widget.CardView>
 
+        <!-- Mục đổi ngôn ngữ. -->
         <androidx.cardview.widget.CardView
             android:id="@+id/btn_menu_language"
             android:layout_width="match_parent"
@@ -144,6 +160,7 @@
             </RelativeLayout>
         </androidx.cardview.widget.CardView>
 
+        <!-- Mục trợ giúp. -->
         <androidx.cardview.widget.CardView
             android:id="@+id/btn_menu_help"
             android:layout_width="match_parent"
@@ -160,6 +177,7 @@
             </RelativeLayout>
         </androidx.cardview.widget.CardView>
 
+        <!-- Mục đổi mật khẩu. -->
         <androidx.cardview.widget.CardView
             android:id="@+id/btn_menu_password"
             android:layout_width="match_parent"
@@ -176,6 +194,7 @@
             </RelativeLayout>
         </androidx.cardview.widget.CardView>
 
+        <!-- Mục chỉnh target / goal. -->
         <androidx.cardview.widget.CardView
             android:id="@+id/btn_menu_target"
             android:layout_width="match_parent"
@@ -192,6 +211,7 @@
             </RelativeLayout>
         </androidx.cardview.widget.CardView>
 
+        <!-- Mục xem plan dinh dưỡng. -->
         <androidx.cardview.widget.CardView
             android:id="@+id/btn_menu_plan"
             android:layout_width="match_parent"
@@ -208,6 +228,7 @@
             </RelativeLayout>
         </androidx.cardview.widget.CardView>
 
+        <!-- Nút đăng xuất ở cuối màn hình. -->
         <Button
             android:id="@+id/btn_log_out"
             android:layout_width="match_parent"

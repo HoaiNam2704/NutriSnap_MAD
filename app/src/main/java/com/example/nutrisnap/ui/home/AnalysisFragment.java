@@ -30,6 +30,7 @@ public class AnalysisFragment extends Fragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (getArguments() != null) {
+            // Nhận dữ liệu món ăn từ màn bữa ăn hoặc từ kết quả nhận diện ảnh.
             imageUri = getArguments().getParcelable(ARG_IMAGE_URI);
             String name = getArguments().getString("food_name", "Unknown");
             int kcal = getArguments().getInt("food_kcal", 0);
@@ -47,6 +48,7 @@ public class AnalysisFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_analysis, container, false);
 
+        // Màn này cho phép người dùng xem và chỉnh lại thông tin món trước khi thêm vào bữa.
         ImageView imgFood = view.findViewById(R.id.img_food_analysis);
         EditText edtFoodName = view.findViewById(R.id.edt_food_name_analysis);
         ImageView btnEditName = view.findViewById(R.id.btn_edit_name);
@@ -100,6 +102,7 @@ public class AnalysisFragment extends Fragment {
         }
 
         btnAdd.setOnClickListener(v -> {
+            // Trả dữ liệu đã chỉnh về fragment bữa ăn qua fragment result API.
             String editedName = edtFoodName.getText().toString().trim();
             if (editedName.isEmpty()) editedName = currentFood.getName();
 
@@ -119,6 +122,7 @@ public class AnalysisFragment extends Fragment {
     }
 
     private void updateNutrition(NutriChartView chart, TextView tvKcal, TextView tvCarbs, TextView tvProtein, TextView tvFat, TextView tvQty) {
+        // Mọi giá trị macro được scale theo số lượng món đang chọn.
         tvQty.setText(String.valueOf(quantity));
         tvKcal.setText(String.valueOf((int)currentFood.getCalories() * quantity));
         

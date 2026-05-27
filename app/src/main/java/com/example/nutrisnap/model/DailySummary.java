@@ -1,5 +1,6 @@
 package com.example.nutrisnap.model;
 
+// Entity lưu tổng hợp dinh dưỡng của một người dùng trong một ngày.
 public class DailySummary {
     private String id;
     private String userId;
@@ -9,6 +10,7 @@ public class DailySummary {
     private double totalCarbs;
     private double totalFat;
 
+    // Firestore cần constructor rỗng để map document về object.
     public DailySummary() {}
 
     public DailySummary(String id, String userId, String date, double totalCaloriesIn, double totalProtein, double totalCarbs, double totalFat) {

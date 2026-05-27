@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Dialog xác nhận đăng xuất để tránh bấm nhầm. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:padding="15dp">
 
+    <!-- Khung hộp thoại chính. -->
     <androidx.cardview.widget.CardView
         android:layout_width="320dp"
         android:layout_height="wrap_content"
@@ -12,11 +14,13 @@
         app:cardElevation="10dp"
         android:layout_gravity="center">
 
+        <!-- Nội dung dialog và các nút hành động. -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="25dp">
 
+            <!-- Tiêu đề cảnh báo đăng xuất. -->
             <TextView
                 android:id="@+id/tv_logout_title"
                 android:layout_width="match_parent"
@@ -28,6 +32,7 @@
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
+            <!-- Mô tả ngắn trước khi xác nhận. -->
             <TextView
                 android:id="@+id/tv_logout_message"
                 android:layout_width="match_parent"
@@ -40,6 +45,7 @@
                 android:textSize="15sp"
                 android:textStyle="normal" />
 
+            <!-- Hàng nút hủy / xác nhận. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -48,6 +54,7 @@
                 android:gravity="center"
                 android:orientation="horizontal">
 
+                <!-- Nút hủy đóng dialog. -->
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btn_cancel_logout"
                     android:layout_width="110dp"
@@ -59,6 +66,7 @@
                     android:textColor="@color/primary_green"
                     android:textStyle="bold" />
 
+                <!-- Nút xác nhận đăng xuất. -->
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btn_confirm_logout"
                     android:layout_width="110dp"
@@ -73,6 +81,7 @@
         </RelativeLayout>
     </androidx.cardview.widget.CardView>
 
+    <!-- Nút đóng dialog ở góc trên. -->
     <ImageView
         android:id="@+id/btn_close_logout"
         android:layout_width="36dp"

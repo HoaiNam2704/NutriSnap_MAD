@@ -31,23 +31,29 @@ import com.google.firebase.firestore.ListenerRegistration;
 
 public class ProfileFragment extends Fragment {
 
+    // Firebase Auth và Firestore dùng để đọc dữ liệu hồ sơ người dùng hiện tại.
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
+    // Listener realtime để tự cập nhật khi dữ liệu profile thay đổi.
     private ListenerRegistration userListener;
     
+    // Các view hiển thị thông tin cá nhân.
     private TextView tvName, tvEmail, tvWeight, tvHeight;
     private ImageView imgAvatar;
+    // Email người dùng được lưu lại để chuyển sang màn đổi mật khẩu.
     private String userEmail;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        // Nạp layout trang profile.
         View view = inflater.inflate(R.layout.fragment_profile, container, false);
 
+        // Khởi tạo hai dịch vụ backend chính của màn hình này.
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
 
-        // Ánh xạ View
+        // Ánh xạ các thành phần giao diện.
         tvName = view.findViewById(R.id.tv_profile_name);
         tvEmail = view.findViewById(R.id.tv_profile_email);
         tvWeight = view.findViewById(R.id.tv_profile_weight);
@@ -62,15 +68,17 @@ public class ProfileFragment extends Fragment {
         CardView btnPlan = view.findViewById(R.id.btn_menu_plan);
         Button btnLogout = view.findViewById(R.id.btn_log_out);
 
-        // Lấy dữ liệu từ Firebase
+        // Bắt đầu lắng nghe realtime dữ liệu user để UI luôn đồng bộ.
         startUserListener();
 
+        // Các nút menu điều hướng sang các màn cài đặt / chức năng phụ.
         cardProfileInfo.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_edit_profile));
         btnLanguage.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_language));
         btnHelp.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_help));
         btnTarget.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_target));
         btnPlan.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_plan));
 
+        // Chuyển sang màn đổi mật khẩu nếu đã có email hợp lệ.
         btnPassword.setOnClickListener(v -> {
             if (userEmail != null && !userEmail.isEmpty()) {
                 Intent intent = new Intent(getActivity(), ChangePasswordActivity.class);
@@ -81,15 +89,18 @@ public class ProfileFragment extends Fragment {
             }
         });
 
+        // Mở dialog xác nhận đăng xuất.
         btnLogout.setOnClickListener(v -> showLogoutDialog());
 
         return view;
     }
 
     private void startUserListener() {
+        // UID là khóa để đọc đúng document của user đang đăng nhập.
         String userId = mAuth.getUid();
         if (userId == null) return;
 
+        // Lắng nghe document user để profile tự cập nhật nếu Firestore thay đổi.
         userListener = db.collection("users").document(userId)
             .addSnapshotListener((documentSnapshot, e) -> {
                 if (e != null) {
@@ -100,6 +111,7 @@ public class ProfileFragment extends Fragment {
                 }
 
                 if (documentSnapshot != null && documentSnapshot.exists()) {
+                    // Đọc các field cơ bản của profile.
                     String name = documentSnapshot.getString("username");
                     String email = documentSnapshot.getString("email");
                     
@@ -108,10 +120,12 @@ public class ProfileFragment extends Fragment {
                     String avatarUrl = documentSnapshot.getString("avatarUrl");
                     Object lastUpdated = documentSnapshot.get("lastAvatarUpdate");
 
+                    // Lưu email để dùng ở màn đổi mật khẩu.
                     userEmail = email;
                     tvName.setText(name != null ? name : "N/A");
                     tvEmail.setText(email != null ? email : "N/A");
                     
+                    // Hiển thị cân nặng / chiều cao, nếu chưa có thì dùng placeholder.
                     String weightVal = (weight != null) ? String.valueOf(weight) : "--";
                     String heightVal = (height != null) ? String.valueOf(height) : "--";
                     
@@ -119,7 +133,7 @@ public class ProfileFragment extends Fragment {
                     tvHeight.setText(getString(R.string.height_display, heightVal));
 
                     if (avatarUrl != null && !avatarUrl.isEmpty() && isAdded()) {
-                        // FIX: Dùng lastAvatarUpdate để ép Glide làm mới ảnh ngay khi có thay đổi trên Firebase
+                        // Dùng lastAvatarUpdate làm signature để Glide bỏ cache cũ khi avatar thay đổi.
                         String signatureKey = lastUpdated != null ? lastUpdated.toString() : avatarUrl;
 
                         Glide.with(this)
@@ -136,12 +150,14 @@ public class ProfileFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        // Hủy listener khi fragment bị destroy để tránh leak.
         if (userListener != null) {
             userListener.remove();
         }
     }
 
     private void showLogoutDialog() {
+        // Dialog riêng cho xác nhận đăng xuất.
         Dialog dialog = new Dialog(requireContext());
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(R.layout.dialog_logout);
@@ -153,10 +169,12 @@ public class ProfileFragment extends Fragment {
         Button btnConfirm = dialog.findViewById(R.id.btn_confirm_logout);
         ImageView btnClose = dialog.findViewById(R.id.btn_close_logout);
 
+        // Hủy dialog nếu người dùng đổi ý.
         btnCancel.setOnClickListener(v -> dialog.dismiss());
         btnClose.setOnClickListener(v -> dialog.dismiss());
 
         btnConfirm.setOnClickListener(v -> {
+            // Đăng xuất khỏi Firebase rồi xóa toàn bộ back stack bằng LoginActivity.
             mAuth.signOut();
             dialog.dismiss();
             Intent intent = new Intent(getActivity(), LoginActivity.class);

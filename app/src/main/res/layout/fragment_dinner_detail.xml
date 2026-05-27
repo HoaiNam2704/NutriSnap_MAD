@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Màn chi tiết bữa tối dùng cùng mẫu giao diện với breakfast/lunch/snacks. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F2F2F2">
 
+    <!-- Toolbar chứa back và save cho bữa tối. -->
     <RelativeLayout
         android:id="@+id/toolbar_dinner"
         android:layout_width="match_parent"
@@ -42,6 +44,7 @@
             style="@style/Widget.AppCompat.Button.Borderless" />
     </RelativeLayout>
 
+    <!-- Danh sách món bữa tối được thêm động theo thời gian thực. -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -58,6 +61,7 @@
         </LinearLayout>
     </ScrollView>
 
+    <!-- Vùng nút scan dùng chung cho các màn bữa ăn. -->
     <RelativeLayout
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"

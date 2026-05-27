@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Quyền cơ bản cho mạng, camera và thông báo của ứng dụng. -->
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -29,8 +30,10 @@
         android:theme="@style/Theme.NutriSnap"
         android:usesCleartextTraffic="true">
 
+        <!-- Receiver dùng để lên lịch và hiển thị thông báo nhắc nhở. -->
         <receiver android:name=".utils.NotificationHelper" android:exported="false" />
 
+        <!-- FileProvider cho phép chia sẻ file an toàn, thường dùng với camera. -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -41,6 +44,7 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <!-- LoginActivity là điểm vào đầu tiên của app. -->
         <activity
             android:name=".auth.LoginActivity"
             android:exported="true">
@@ -50,6 +54,7 @@
             </intent-filter>
         </activity>
 
+        <!-- Nhóm activity thuộc luồng đăng ký và khôi phục tài khoản. -->
         <activity android:name=".auth.RegisterActivity" android:exported="false" />
         <activity android:name=".auth.ForgotPasswordActivity" android:exported="false" />
         <activity android:name=".auth.VerifyOtpActivity" android:exported="false" />
@@ -57,7 +62,9 @@
         <activity android:name=".auth.ChangePasswordActivity" android:exported="false" />
         <activity android:name=".auth.NotificationSuccessActivity" android:exported="false" />
         <activity android:name=".auth.WelcomeActivity" android:exported="false" />
+        <!-- SetupProfileActivity là onboarding sau đăng ký. -->
         <activity android:name=".ui.setup.SetupProfileActivity" android:exported="false" />
+        <!-- MainActivity là màn hình chính sau khi đăng nhập hoặc setup xong. -->
         <activity
             android:name=".MainActivity"
             android:windowSoftInputMode="adjustResize"

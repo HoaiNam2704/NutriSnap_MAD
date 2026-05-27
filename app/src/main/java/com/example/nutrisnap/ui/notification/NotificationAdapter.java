@@ -24,12 +24,14 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        // Mỗi item thông báo dùng chung layout để hiển thị tiêu đề, nội dung và thời gian.
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_notification, parent, false);
         return new ViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        // Bind dữ liệu text và format lại timestamp cho dễ đọc.
         NotificationItem item = notifications.get(position);
         holder.tvTitle.setText(item.getTitle());
         holder.tvMessage.setText(item.getMessage());
@@ -44,6 +46,7 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
+        // Giữ tham chiếu tới các view con để bind nhanh hơn khi RecyclerView cuộn.
         TextView tvTitle, tvMessage, tvTime;
 
         public ViewHolder(@NonNull View itemView) {

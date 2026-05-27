@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Màn chọn ảnh đại diện từ camera hoặc gallery. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
 
+    <!-- Header có nút back, tiêu đề và nút mở camera. -->
     <RelativeLayout
         android:id="@+id/header_select_photo"
         android:layout_width="match_parent"
         android:layout_height="80dp"
         android:paddingHorizontal="20dp">
 
+        <!-- Nút quay lại. -->
         <ImageView
             android:id="@+id/btn_back_select_photo"
             android:layout_width="32dp"
@@ -20,6 +23,7 @@
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/black" />
 
+        <!-- Tiêu đề màn chọn ảnh. -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -29,6 +33,7 @@
             android:textSize="20sp"
             android:textStyle="bold" />
 
+        <!-- Nút mở camera chụp ảnh mới. -->
         <ImageView
             android:id="@+id/btn_take_photo"
             android:layout_width="36dp"
@@ -39,6 +44,7 @@
             app:tint="@color/primary_green" />
     </RelativeLayout>
 
+    <!-- Lưới ảnh từ gallery gần đây. -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_photos"
         android:layout_width="match_parent"

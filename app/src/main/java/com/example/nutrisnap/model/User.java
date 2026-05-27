@@ -1,22 +1,23 @@
 package com.example.nutrisnap.model;
 
+// Mô hình người dùng gom thông tin cá nhân, BMI hiện tại và các mục tiêu dinh dưỡng.
 public class User {
-    // Thông tin cơ bản
+    // Thông tin cơ bản.
     private String username;
     private String name;
     private String dateOfBirth;
     private String gender;
     private String address;
 
-    // Chỉ số cơ thể hiện tại (Từ bảng CurrentBMI)
+    // Chỉ số cơ thể hiện tại.
     private double currentWeight;
     private double currentHeight;
 
-    // Mục tiêu cơ thể (Từ bảng TargetBMI)
+    // Mục tiêu cơ thể.
     private double targetWeight;
     private double targetHeight;
 
-    // Mục tiêu dinh dưỡng (Từ bảng NutritionGoal)
+    // Mục tiêu dinh dưỡng theo ngày.
     private double targetCalories;
     private double targetProtein;
     private double targetCarbs;
@@ -24,6 +25,7 @@ public class User {
 
     private double amount;
 
+    // Constructor rỗng để Firestore và serializer khởi tạo object.
     public User() {}
 
     public User(String username, String name, String dateOfBirth, String gender, String address,
@@ -45,7 +47,7 @@ public class User {
         this.amount = amount;
     }
 
-    // --- Getters & Setters ---
+    // Getter/setter để đồng bộ với form nhập liệu và dữ liệu database.
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }
 

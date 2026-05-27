@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Màn chỉnh mục tiêu cân nặng và goal của người dùng. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
 
+    <!-- Header xanh với nút quay lại và tiêu đề. -->
     <RelativeLayout
         android:id="@+id/header_target"
         android:layout_width="match_parent"
@@ -12,6 +14,7 @@
         android:background="@color/primary_green"
         android:paddingTop="30dp">
 
+        <!-- Nút back. -->
         <ImageView
             android:id="@+id/btn_back_target"
             android:layout_width="32dp"
@@ -22,6 +25,7 @@
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/white" />
 
+        <!-- Tiêu đề của màn target. -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -32,18 +36,21 @@
             android:textStyle="bold" />
     </RelativeLayout>
 
+    <!-- Cho phép cuộn khi có nhiều lựa chọn goal. -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@id/btn_save_target"
         android:layout_below="@id/header_target">
 
+        <!-- Nội dung chính của form target. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="20dp">
 
+            <!-- Nhãn cân nặng mục tiêu. -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -52,6 +59,7 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
+            <!-- Ô nhập target weight. -->
             <EditText
                 android:id="@+id/edt_target_weight"
                 android:layout_width="match_parent"
@@ -65,19 +73,21 @@
                 android:textColorHint="#CCCCCC"
                 android:textSize="16sp" />
 
+            <!-- Đường phân cách giữa phần nhập weight và phần chọn goal. -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginTop="25dp"
                 android:background="#EEEEEE" />
 
+            <!-- Danh sách các goal có thể chọn. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="25dp"
                 android:orientation="vertical">
 
-                <!-- Lose Weight -->
+                <!-- Mục tiêu giảm cân. -->
                 <LinearLayout
                     android:id="@+id/btn_target_lose_weight"
                     style="@style/GoalOptionStyle">
@@ -95,7 +105,7 @@
                         android:visibility="gone" />
                 </LinearLayout>
 
-                <!-- Gain Muscle -->
+                <!-- Mục tiêu tăng cơ. -->
                 <LinearLayout
                     android:id="@+id/btn_target_gain_muscle"
                     style="@style/GoalOptionStyle"
@@ -114,7 +124,7 @@
                         android:visibility="gone" />
                 </LinearLayout>
 
-                <!-- Improve Health -->
+                <!-- Mục tiêu cải thiện sức khỏe. -->
                 <LinearLayout
                     android:id="@+id/btn_target_improve_health"
                     style="@style/GoalOptionStyle"
@@ -133,7 +143,7 @@
                         android:visibility="gone" />
                 </LinearLayout>
 
-                <!-- Clear skin -->
+                <!-- Mục tiêu cải thiện da. -->
                 <LinearLayout
                     android:id="@+id/btn_target_clear_skin"
                     style="@style/GoalOptionStyle"
@@ -155,6 +165,7 @@
         </LinearLayout>
     </ScrollView>
 
+    <!-- Nút lưu target và goal. -->
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btn_save_target"
         android:layout_width="match_parent"

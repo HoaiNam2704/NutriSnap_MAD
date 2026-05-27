@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Màn xem trước và chỉnh ảnh avatar trước khi lưu. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
 
-    <!-- Header -->
+    <!-- Header với nút back và nút save. -->
     <RelativeLayout
         android:id="@+id/header_adjust_photo"
         android:layout_width="match_parent"
         android:layout_height="60dp"
         android:paddingHorizontal="20dp">
 
+        <!-- Nút quay lại. -->
         <ImageView
             android:id="@+id/btn_back_adjust_photo"
             android:layout_width="32dp"
@@ -21,6 +23,7 @@
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/black" />
 
+        <!-- Tiêu đề preview avatar. -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -30,6 +33,7 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
+        <!-- Nút lưu ảnh đã chỉnh. -->
         <TextView
             android:id="@+id/btn_save_adjust_header"
             android:layout_width="wrap_content"
@@ -45,6 +49,7 @@
             android:background="?attr/selectableItemBackgroundBorderless" />
     </RelativeLayout>
 
+    <!-- Đường kẻ phân tách header và phần preview. -->
     <View
         android:id="@+id/header_divider"
         android:layout_width="match_parent"
@@ -52,24 +57,26 @@
         android:layout_below="@id/header_adjust_photo"
         android:background="#EEEEEE" />
 
-    <!-- Photo Preview Area -->
+    <!-- Khu vực xem trước ảnh. -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/header_divider"
         android:gravity="center">
 
+        <!-- Khung ảnh vuông dùng làm container cho avatar tròn. -->
         <RelativeLayout
             android:layout_width="320dp"
             android:layout_height="320dp">
 
-            <!-- Image with circular mask -->
+            <!-- Ảnh avatar được hiển thị với bo tròn. -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 app:cardCornerRadius="160dp"
                 app:cardElevation="0dp">
 
+                <!-- Image preview của avatar. -->
                 <ImageView
                     android:id="@+id/img_adjust_preview"
                     android:layout_width="match_parent"
@@ -78,13 +85,13 @@
                     android:src="@drawable/img_avatar_placeholder" />
             </androidx.cardview.widget.CardView>
 
-            <!-- Circular Blue Guide -->
+            <!-- Viền xanh hướng dẫn vùng crop tròn. -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_circle_blue_stroke" />
 
-            <!-- Camera Button Overlay -->
+            <!-- Nút camera nổi để chọn lại ảnh. -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/btn_adjust_camera"
                 android:layout_width="48dp"
@@ -97,6 +104,7 @@
                 app:cardElevation="4dp"
                 app:cardBackgroundColor="@color/white">
 
+                <!-- Icon camera ở nút nổi. -->
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -107,7 +115,7 @@
         </RelativeLayout>
     </RelativeLayout>
 
-    <!-- Invisible button to keep ID compatibility if needed, but we'll use header text -->
+    <!-- Nút ẩn giữ tương thích ID nếu cần. -->
     <Button
         android:id="@+id/btn_save_adjust"
         android:layout_width="0dp"

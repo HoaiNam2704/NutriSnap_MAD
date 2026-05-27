@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Màn chi tiết bữa trưa chia sẻ toàn bộ hành vi với BaseMealFragment. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F2F2F2">
 
+    <!-- Thanh tiêu đề và nút lưu bữa trưa. -->
     <RelativeLayout
         android:id="@+id/toolbar_lunch"
         android:layout_width="match_parent"
@@ -42,6 +44,7 @@
             style="@style/Widget.AppCompat.Button.Borderless" />
     </RelativeLayout>
 
+    <!-- Khu vực hiển thị danh sách món ăn của bữa trưa. -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -58,6 +61,7 @@
         </LinearLayout>
     </ScrollView>
 
+    <!-- Nút scan ở đáy để mở camera hoặc thư viện. -->
     <RelativeLayout
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"

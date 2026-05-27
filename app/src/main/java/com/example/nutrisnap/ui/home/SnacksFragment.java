@@ -13,6 +13,7 @@ public class SnacksFragment extends BaseMealFragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        // Màn bữa phụ dùng cùng luồng thêm món, xóa món và nhận diện ảnh như các bữa chính.
         View view = inflater.inflate(R.layout.fragment_snacks_detail, container, false);
         setupBaseViews(view);
         return view;
@@ -20,6 +21,7 @@ public class SnacksFragment extends BaseMealFragment {
 
     @Override
     protected String getMealType() {
+        // Nhãn bữa phụ được lưu để màn home có thể tính tổng calo theo từng nhóm.
         return "Bữa phụ";
     }
 }

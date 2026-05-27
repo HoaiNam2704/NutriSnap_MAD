@@ -2,12 +2,14 @@ package com.example.nutrisnap.model;
 
 import java.util.List;
 
+// Một bản ghi meal đại diện cho một bữa ăn đã ghi lại tại một thời điểm cụ thể.
 public class MealRecord {
     private String id;
-    private String mealType; // Ví dụ: "Sáng", "Trưa", "Tối"
-    private long timeLogged; // Lưu dưới dạng Timestamp
-    private List<FoodItem> foods; // Mảng chứa các món ăn trong bữa này
+    private String mealType; // Ví dụ: "Sáng", "Trưa", "Tối", "Bữa phụ"
+    private long timeLogged; // Thời điểm ghi nhận, lưu dạng epoch millis.
+    private List<FoodItem> foods; // Danh sách món ăn thuộc bữa này.
 
+    // Constructor rỗng để Firestore deserialize document.
     public MealRecord() {}
 
     public MealRecord(String mealType, long timeLogged, List<FoodItem> foods) {
@@ -16,7 +18,7 @@ public class MealRecord {
         this.foods = foods;
     }
 
-    // --- Getters & Setters ---
+    // Getter/setter phục vụ map dữ liệu từ database và truyền qua navigation.
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 

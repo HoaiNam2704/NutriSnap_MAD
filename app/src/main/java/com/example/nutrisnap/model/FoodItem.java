@@ -2,6 +2,7 @@ package com.example.nutrisnap.model;
 
 import java.util.Objects;
 
+// Mô hình dữ liệu đại diện cho một món ăn cùng thông tin dinh dưỡng của nó.
 public class FoodItem {
     private String name;
     private int amount;
@@ -24,7 +25,7 @@ public class FoodItem {
         this.imageUrl = imageUrl;
     }
 
-    // --- Getters & Setters ---
+    // Getter/setter để các màn form và Firestore có thể đọc ghi dữ liệu dễ dàng.
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
@@ -53,6 +54,7 @@ public class FoodItem {
 
     @Override
     public boolean equals(Object o) {
+        // So sánh theo thông tin dinh dưỡng cốt lõi để nhận diện món trùng khi lưu/tải lại.
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         FoodItem foodItem = (FoodItem) o;
@@ -66,6 +68,7 @@ public class FoodItem {
 
     @Override
     public int hashCode() {
+        // Phải khớp với equals để currentFoodList/existingFoods hoạt động ổn định.
         return Objects.hash(name, amount, calories, protein, carbs, fat);
     }
 }

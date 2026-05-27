@@ -12,11 +12,13 @@ import com.example.nutrisnap.R;
 
 public class AgeFragment extends Fragment implements SetupProfileActivity.SetupDataInterface {
 
+    // Ô nhập tuổi của người dùng.
     private EditText etAge;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        // Nạp layout nhập tuổi.
         View view = inflater.inflate(R.layout.fragment_age, container, false);
         etAge = view.findViewById(R.id.et_setup_age);
         return view;
@@ -24,14 +26,16 @@ public class AgeFragment extends Fragment implements SetupProfileActivity.SetupD
 
     @Override
     public void saveData() {
+        // Chỉ lưu khi ô tuổi có dữ liệu.
         if (etAge != null) {
             String ageStr = etAge.getText().toString().trim();
             if (!ageStr.isEmpty()) {
                 try {
+                    // Chuyển tuổi từ text sang số nguyên.
                     int age = Integer.parseInt(ageStr);
                     ((SetupProfileActivity) requireActivity()).updateUserField("age", age);
                 } catch (NumberFormatException e) {
-                    // Ignore
+                    // Nếu người dùng nhập không phải số thì bỏ qua.
                 }
             }
         }

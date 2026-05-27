@@ -39,17 +39,24 @@ import java.util.Map;
 
 public class EditProfileFragment extends Fragment {
 
+    // Các ô nhập dữ liệu hồ sơ.
     private EditText edtName, edtEmail, edtPhone, edtWeight, edtHeight;
+    // Ảnh avatar hiển thị trên màn chỉnh sửa.
     private ImageView imgAvatar;
+    // Firestore và Auth để đọc / ghi profile người dùng.
     private FirebaseFirestore db;
     private FirebaseAuth mAuth;
+    // UID của user hiện tại.
     private String userId;
+    // Listener realtime giúp form tự cập nhật nếu data thay đổi.
     private ListenerRegistration profileListener;
+    // Controller dùng để đồng bộ cân nặng vào daily logs khi cần.
     private DailyController dailyController;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Khởi tạo các dịch vụ backend.
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
         dailyController = new DailyController();
@@ -58,7 +65,7 @@ public class EditProfileFragment extends Fragment {
             userId = currentUser.getUid();
         }
 
-        // Lắng nghe kết quả từ PhotoAdjustmentFragment (Mảng byte ảnh đã được xoay và xử lý)
+        // Nhận kết quả ảnh đã chỉnh từ PhotoAdjustmentFragment.
         getParentFragmentManager().setFragmentResultListener("avatar_request", this, (requestKey, bundle) -> {
             byte[] bytes = bundle.getByteArray("selected_avatar_bytes");
             if (bytes != null) {
@@ -70,8 +77,10 @@ public class EditProfileFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        // Nạp layout chỉnh sửa profile.
         View view = inflater.inflate(R.layout.fragment_edit_profile, container, false);
 
+        // Ánh xạ các view chính.
         imgAvatar = view.findViewById(R.id.img_edit_avatar);
         CardView btnChangeAvatar = view.findViewById(R.id.btn_change_avatar);
         ImageView btnBack = view.findViewById(R.id.btn_back_edit_profile);
@@ -84,22 +93,29 @@ public class EditProfileFragment extends Fragment {
         
         AppCompatButton btnUpdate = view.findViewById(R.id.btn_save_profile);
 
+        // Quay lại màn trước.
         btnBack.setOnClickListener(v -> Navigation.findNavController(v).popBackStack());
+        // Chuyển sang luồng chọn / chỉnh ảnh đại diện.
         btnChangeAvatar.setOnClickListener(v -> Navigation.findNavController(v).navigate(R.id.nav_photo_selection));
+        // Lưu profile người dùng.
         btnUpdate.setOnClickListener(v -> saveProfile());
 
+        // Bắt đầu listener realtime để load dữ liệu sẵn có.
         startProfileListener();
 
         return view;
     }
 
     private void startProfileListener() {
+        // Nếu chưa có userId thì không thể đọc hồ sơ.
         if (userId == null) return;
 
+        // Lắng nghe document user để tự đổ dữ liệu vào form.
         profileListener = db.collection("users").document(userId)
             .addSnapshotListener((documentSnapshot, e) -> {
                 if (e != null || documentSnapshot == null || !documentSnapshot.exists() || !isAdded()) return;
 
+                // Không ghi đè dữ liệu khi người dùng đang nhập vào ô đó.
                 if (!edtName.hasFocus()) edtName.setText(documentSnapshot.getString("username"));
                 if (!edtEmail.hasFocus()) edtEmail.setText(documentSnapshot.getString("email"));
                 if (!edtPhone.hasFocus()) edtPhone.setText(documentSnapshot.getString("phone"));
@@ -113,8 +129,7 @@ public class EditProfileFragment extends Fragment {
                 Object lastUpdated = documentSnapshot.get("lastAvatarUpdate");
 
                 if (avatarUrl != null && !avatarUrl.isEmpty()) {
-                    // Sử dụng timestamp từ Firestore làm signature để tránh load lại không cần thiết
-                    // và đảm bảo load đúng ảnh mới khi URL thay đổi
+                    // signature giúp Glide nhận ra khi avatar đã thay đổi.
                     String signatureKey = lastUpdated != null ? lastUpdated.toString() : avatarUrl;
                     
                     Glide.with(this)
@@ -124,17 +139,18 @@ public class EditProfileFragment extends Fragment {
                         .placeholder(R.drawable.img_avatar_placeholder)
                         .into(imgAvatar);
                 }
+                // Email không cho chỉnh trực tiếp ở màn này.
                 edtEmail.setEnabled(false);
             });
     }
 
     private void uploadAvatarToCloudinary(byte[] bytes) {
+            // Chỉ upload khi có user hợp lệ và có dữ liệu ảnh.
         if (userId == null || bytes == null) return;
 
         Toast.makeText(getContext(), "Đang tải ảnh lên Cloudinary...", Toast.LENGTH_SHORT).show();
 
-        // FIX: Bỏ public_id cố định và overwrite option vì Unsigned Upload Preset thường không cho phép ghi đè
-        // Để Cloudinary tự sinh ID duy nhất, sau đó ta lưu URL mới vào Firestore
+            // Upload unsigned để phù hợp preset hiện tại; Cloudinary tự tạo ID mới.
         MediaManager.get().upload(bytes)
                 .unsigned("avatar_upload_preset")
                 .option("folder", "avatars")
@@ -147,6 +163,7 @@ public class EditProfileFragment extends Fragment {
 
                     @Override
                     public void onSuccess(String requestId, Map resultData) {
+                        // Lấy secure_url và lưu lại vào Firestore.
                         String imageUrl = resultData.get("secure_url").toString();
                         updateAvatarUrlInFirestore(imageUrl);
                     }
@@ -165,7 +182,7 @@ public class EditProfileFragment extends Fragment {
     }
 
     private void updateAvatarUrlInFirestore(String imageUrl) {
-        // Cập nhật URL và một trường timestamp để Firestore trigger listener
+        // Ghi URL avatar mới và timestamp để listener nhận biết thay đổi.
         Map<String, Object> data = new HashMap<>();
         data.put("avatarUrl", imageUrl);
         data.put("lastAvatarUpdate", FieldValue.serverTimestamp());
@@ -180,39 +197,45 @@ public class EditProfileFragment extends Fragment {
     }
 
     private void saveProfile() {
+        // Không có userId thì không thể cập nhật.
         if (userId == null) return;
 
+        // Đọc dữ liệu từ form.
         String name = edtName.getText().toString().trim();
         String phone = edtPhone.getText().toString().trim();
         String weightStr = edtWeight.getText().toString().trim();
         String heightStr = edtHeight.getText().toString().trim();
 
+        // Tên là trường bắt buộc.
         if (name.isEmpty()) {
             edtName.setError(getString(R.string.name_empty_error));
             return;
         }
 
+        // Chuẩn bị map cập nhật cho Firestore.
         Map<String, Object> updates = new HashMap<>();
         updates.put("username", name);
         updates.put("phone", phone);
         
         float weight = 0;
         try {
+            // Có nhập thì mới parse và lưu.
             if (!weightStr.isEmpty()) {
                 weight = Float.parseFloat(weightStr);
                 updates.put("weight", weight);
             }
             if (!heightStr.isEmpty()) updates.put("height", Float.parseFloat(heightStr));
         } catch (NumberFormatException e) {
-            // Log error
+            // Dữ liệu nhập sai định dạng sẽ bị bỏ qua.
         }
 
         final float finalWeight = weight;
+        // Cập nhật hồ sơ gốc của user trước.
         db.collection("users").document(userId)
             .update(updates)
             .addOnSuccessListener(aVoid -> {
                 if (isAdded()) {
-                    // Đồng bộ cân nặng vào daily_logs của ngày hiện tại
+                    // Nếu có cân nặng mới thì đồng bộ luôn vào daily_logs của ngày hôm nay.
                     if (finalWeight > 0) {
                         String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Calendar.getInstance().getTime());
                         dailyController.updateWeight(userId, today, finalWeight, new DailyController.UpdateCallback() {
@@ -226,6 +249,7 @@ public class EditProfileFragment extends Fragment {
 
                             @Override
                             public void onFailure(Exception e) {
+                                // Dù đồng bộ daily_logs thất bại vẫn quay lại vì profile chính đã lưu.
                                 if (isAdded()) {
                                     Toast.makeText(getContext(), R.string.update_success, Toast.LENGTH_SHORT).show();
                                     Navigation.findNavController(requireView()).popBackStack();
@@ -233,6 +257,7 @@ public class EditProfileFragment extends Fragment {
                             }
                         });
                     } else {
+                        // Không đổi cân nặng thì chỉ báo thành công và quay lại.
                         Toast.makeText(getContext(), R.string.update_success, Toast.LENGTH_SHORT).show();
                         Navigation.findNavController(requireView()).popBackStack();
                     }
@@ -240,6 +265,7 @@ public class EditProfileFragment extends Fragment {
             })
             .addOnFailureListener(e -> {
                 if (isAdded()) {
+                    // Báo lỗi nếu Firestore không cập nhật được hồ sơ.
                     Toast.makeText(getContext(), R.string.update_data_error, Toast.LENGTH_SHORT).show();
                 }
             });
@@ -248,6 +274,7 @@ public class EditProfileFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        // Hủy listener để tránh giữ tham chiếu view cũ.
         if (profileListener != null) profileListener.remove();
     }
 }

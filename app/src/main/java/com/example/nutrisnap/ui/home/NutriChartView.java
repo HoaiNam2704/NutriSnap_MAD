@@ -10,6 +10,7 @@ import android.view.View;
 import androidx.annotation.Nullable;
 
 public class NutriChartView extends View {
+    // Vẽ biểu đồ tròn macro dạng custom view để tái sử dụng trong màn phân tích món.
     private Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private RectF rectF = new RectF();
     private float proteinPercent = 50f;
@@ -21,6 +22,7 @@ public class NutriChartView extends View {
     }
 
     public void setData(float protein, float carbs, float fat) {
+        // Chuẩn hóa ba giá trị macro về tỉ lệ phần trăm để hiển thị trên biểu đồ.
         float total = protein + carbs + fat;
         if (total == 0) return;
         this.proteinPercent = (protein / total) * 100;
@@ -32,6 +34,7 @@ public class NutriChartView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
+        // Tính bán kính và vùng vẽ sao cho biểu đồ luôn nằm giữa view.
         int width = getWidth();
         int height = getHeight();
         float radius = Math.min(width, height) / 2f - 40;

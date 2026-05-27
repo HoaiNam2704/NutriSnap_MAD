@@ -48,6 +48,7 @@ public class NotificationFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_notification, container, false);
 
+        // Màn thông báo này vừa cho phép đặt nhắc nhở mới vừa xem lịch sử nhắc nhở/hệ thống.
         db = FirebaseFirestore.getInstance();
         listReminders = new ArrayList<>();
         listSystem = new ArrayList<>();
@@ -62,6 +63,7 @@ public class NotificationFragment extends Fragment {
     }
 
     private void initViews(View view) {
+        // Nút quay lại chỉ đóng fragment hiện tại và trở về màn trước đó.
         view.findViewById(R.id.btn_back_notification).setOnClickListener(v -> requireActivity().getSupportFragmentManager().popBackStack());
         
         edtContent = view.findViewById(R.id.edt_reminder_content_main);
@@ -76,6 +78,7 @@ public class NotificationFragment extends Fragment {
         View headerReminders = view.findViewById(R.id.layout_history_reminder_header);
         ImageView arrowReminders = view.findViewById(R.id.iv_history_reminder_arrow);
         headerReminders.setOnClickListener(v -> {
+            // Header này chỉ dùng để bật/tắt phần lịch sử nhắc nhở cá nhân.
             isRemindersVisible = !isRemindersVisible;
             rvHistoryReminders.setVisibility(isRemindersVisible ? View.VISIBLE : View.GONE);
             arrowReminders.setRotation(isRemindersVisible ? 90 : -90);
@@ -84,6 +87,7 @@ public class NotificationFragment extends Fragment {
         View headerSystem = view.findViewById(R.id.layout_history_system_header);
         ImageView arrowSystem = view.findViewById(R.id.iv_history_system_arrow);
         headerSystem.setOnClickListener(v -> {
+            // Header này ẩn/hiện các thông báo hệ thống tách biệt với nhắc nhở do người dùng tự tạo.
             isSystemVisible = !isSystemVisible;
             rvHistorySystem.setVisibility(isSystemVisible ? View.VISIBLE : View.GONE);
             arrowSystem.setRotation(isSystemVisible ? 90 : -90);
@@ -91,6 +95,7 @@ public class NotificationFragment extends Fragment {
     }
 
     private void setupReminderInputs() {
+        // Các trường ngày/giờ mở picker thay vì nhập tay để giảm sai định dạng.
         tvDate.setOnClickListener(v -> {
             DatePickerDialog datePicker = new DatePickerDialog(getContext(), (view, year, month, dayOfMonth) -> {
                 reminderCalendar.set(Calendar.YEAR, year);
@@ -117,6 +122,7 @@ public class NotificationFragment extends Fragment {
                 edtContent.setError("Nhập nội dung nhắc nhở");
                 return;
             }
+            // Không cho phép lưu lịch nhắc nhở ở thời điểm đã qua.
             if (reminderCalendar.getTimeInMillis() <= System.currentTimeMillis()) {
                 Toast.makeText(getContext(), "Vui lòng chọn thời gian tương lai", Toast.LENGTH_SHORT).show();
                 return;
@@ -126,6 +132,7 @@ public class NotificationFragment extends Fragment {
     }
 
     private void setupRecyclerViews() {
+        // Hai danh sách lịch sử dùng chung một adapter nhưng hiển thị theo nhóm khác nhau.
         adapterReminders = new NotificationAdapter(listReminders);
         rvHistoryReminders.setLayoutManager(new LinearLayoutManager(getContext()));
         rvHistoryReminders.setAdapter(adapterReminders);
@@ -139,6 +146,7 @@ public class NotificationFragment extends Fragment {
         String userId = FirebaseAuth.getInstance().getUid();
         if (userId == null) return;
 
+        // Đọc toàn bộ lịch sử notification của user rồi tách thành reminder và system ở phía client.
         db.collection("users").document(userId)
                 .collection("notifications")
                 .orderBy("timestamp", Query.Direction.DESCENDING)
@@ -167,6 +175,7 @@ public class NotificationFragment extends Fragment {
         String userId = FirebaseAuth.getInstance().getUid();
         if (userId == null) return;
 
+        // Tạo document id riêng để lưu lịch nhắc nhở rồi đồng thời lên lịch local notification.
         String id = db.collection("users").document(userId).collection("notifications").document().getId();
         NotificationItem item = new NotificationItem(id, "Nhắc nhở cá nhân", message, timestamp, "REMINDER");
 
@@ -175,6 +184,7 @@ public class NotificationFragment extends Fragment {
                 .document(id)
                 .set(item)
                 .addOnSuccessListener(aVoid -> {
+                    // Khi lưu Firestore thành công thì mới schedule notification trên thiết bị.
                     NotificationHelper.scheduleNotification(requireContext(), "Nhắc nhở từ NutriSnap", message, timestamp);
                     Toast.makeText(getContext(), "Đã đặt lịch!", Toast.LENGTH_SHORT).show();
                     edtContent.setText("");

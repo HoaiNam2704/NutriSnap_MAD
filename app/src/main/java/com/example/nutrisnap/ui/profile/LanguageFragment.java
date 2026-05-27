@@ -20,17 +20,24 @@ import com.example.nutrisnap.utils.LocaleHelper;
 
 public class LanguageFragment extends Fragment {
 
+    // Mã ngôn ngữ đang được chọn.
     private String selectedLanguageCode = "en";
+    // Tên ngôn ngữ hiển thị trên header.
     private String selectedLanguageName = "English";
+    // Tiêu đề trên đầu màn hình.
     private TextView tvHeaderTitle;
+    // Icon tick cho từng lựa chọn.
     private ImageView imgCheckEn, imgCheckVi;
+    // Nhãn văn bản cho mỗi dòng lựa chọn.
     private TextView tvLangEn, tvLangVi;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        // Nạp layout chọn ngôn ngữ.
         View view = inflater.inflate(R.layout.fragment_language, container, false);
 
+        // Ánh xạ view.
         tvHeaderTitle = view.findViewById(R.id.tv_language_title);
         imgCheckEn = view.findViewById(R.id.img_check_en);
         imgCheckVi = view.findViewById(R.id.img_check_vi);
@@ -44,7 +51,7 @@ public class LanguageFragment extends Fragment {
         ImageView btnBack = view.findViewById(R.id.btn_back_language);
         AppCompatButton btnSave = view.findViewById(R.id.btn_save_language);
 
-        // Khởi tạo trạng thái tick dựa trên ngôn ngữ đang sử dụng
+        // Đồng bộ UI với ngôn ngữ hiện tại của ứng dụng.
         String currentLang = LocaleHelper.getLanguage(requireContext());
         if (currentLang.equals("vi")) {
             updateSelection("vi", getString(R.string.lang_vi));
@@ -52,18 +59,20 @@ public class LanguageFragment extends Fragment {
             updateSelection("en", getString(R.string.lang_en));
         }
 
+        // Chạm vào từng dòng để đổi lựa chọn.
         layoutEn.setOnClickListener(v -> updateSelection("en", getString(R.string.lang_en)));
         layoutVi.setOnClickListener(v -> updateSelection("vi", getString(R.string.lang_vi)));
 
+        // Quay lại màn trước.
         btnBack.setOnClickListener(v -> Navigation.findNavController(v).popBackStack());
 
         btnSave.setOnClickListener(v -> {
-            // Thay đổi ngôn ngữ hệ thống
+            // Lưu ngôn ngữ mới vào SharedPreferences / cấu hình nội bộ.
             LocaleHelper.setLocale(requireContext(), selectedLanguageCode);
             
             Toast.makeText(requireContext(), getString(R.string.language_changed, selectedLanguageName), Toast.LENGTH_SHORT).show();
             
-            // Khởi động lại Activity chính để áp dụng ngôn ngữ mới cho toàn bộ App
+            // Khởi động lại app flow để toàn bộ UI load theo locale mới.
             Intent intent = new Intent(requireActivity(), MainActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(intent);
@@ -74,18 +83,19 @@ public class LanguageFragment extends Fragment {
     }
 
     private void updateSelection(String code, String name) {
+        // Lưu trạng thái ngôn ngữ mới chọn.
         selectedLanguageCode = code;
         selectedLanguageName = name;
         tvHeaderTitle.setText(name);
 
-        // Reset all
+        // Reset mọi dấu tick và kiểu chữ trước khi set lựa chọn mới.
         imgCheckEn.setVisibility(View.GONE);
         imgCheckVi.setVisibility(View.GONE);
         
         tvLangEn.setTypeface(null, android.graphics.Typeface.NORMAL);
         tvLangVi.setTypeface(null, android.graphics.Typeface.NORMAL);
 
-        // Set selected
+        // Đánh dấu ngôn ngữ đang chọn.
         if (code.equals("en")) {
             imgCheckEn.setVisibility(View.VISIBLE);
             tvLangEn.setTypeface(null, android.graphics.Typeface.BOLD);

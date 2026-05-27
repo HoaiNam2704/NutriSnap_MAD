@@ -1,10 +1,13 @@
 package com.example.nutrisnap.model;
 
+// DTO gom toàn bộ số liệu để hiển thị ở màn home và các biểu đồ tiến độ.
 public class DailySummaryData {
+    // Calo còn lại trong ngày sau khi trừ phần đã ăn.
     public int kcalLeft;
     public int totalCaloriesIn;
     public int targetCalories;
 
+    // Macro đã ăn và mục tiêu tương ứng.
     public int carbsEaten;
     public int carbsTarget;
 
@@ -14,19 +17,20 @@ public class DailySummaryData {
     public int fatEaten;
     public int fatTarget;
 
+    // Nước uống trong ngày.
     public int waterDrank;
     public int waterTarget;
 
-    // Weight tracking
+    // Cân nặng theo dõi trong ngày.
     public float weight;
 
-    // Meal specific kcal
+    // Calo tách theo từng bữa để hiển thị progress riêng.
     public int breakfastKcal;
     public int lunchKcal;
     public int dinnerKcal;
     public int snackKcal;
 
-    // Optional: Meal targets if stored in DB, otherwise we can calculate/use defaults
+    // Mục tiêu calo theo bữa nếu có lưu riêng trong database.
     public int breakfastTarget;
     public int lunchTarget;
     public int dinnerTarget;

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Màn kế hoạch dinh dưỡng hiển thị target và tiến trình hiện tại. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F4F5F7">
 
+    <!-- Header của màn plan. -->
     <RelativeLayout
         android:id="@+id/header_plan"
         android:layout_width="match_parent"
@@ -12,6 +14,7 @@
         android:background="@color/primary_green"
         android:paddingTop="30dp">
 
+        <!-- Nút quay lại. -->
         <ImageView
             android:id="@+id/btn_back_plan"
             android:layout_width="32dp"
@@ -22,6 +25,7 @@
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/white" />
 
+        <!-- Tiêu đề trang plan. -->
         <TextView
             android:id="@+id/tv_plan_header_title"
             android:layout_width="wrap_content"
@@ -33,6 +37,7 @@
             android:textStyle="bold" />
     </RelativeLayout>
 
+    <!-- Cho phép cuộn để xem hết các card dinh dưỡng. -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -40,13 +45,14 @@
         android:paddingBottom="20dp"
         android:clipToPadding="false">
 
+        <!-- Container dọc cho toàn bộ card. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Daily Target Card -->
+            <!-- Card hiển thị mục tiêu mỗi ngày. -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -60,16 +66,19 @@
                     android:orientation="vertical"
                     android:padding="20dp">
 
+                    <!-- Dòng tiêu đề của card mục tiêu. -->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
+                        <!-- Icon target minh họa. -->
                         <ImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:src="@drawable/ic_target"
                             app:tint="#F44336" />
+                        <!-- Nhãn cho tổng mục tiêu. -->
                         <TextView
                             android:id="@+id/tv_plan_daily_target_label"
                             android:layout_width="wrap_content"
@@ -81,12 +90,14 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
+                    <!-- Đường ngăn cách. -->
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginTop="12dp"
                         android:background="#EEEEEE" />
 
+                    <!-- Dòng hiển thị tổng kcal. -->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -117,6 +128,7 @@
                             android:textSize="14sp" />
                     </LinearLayout>
 
+                    <!-- Nhóm target carbs/protein/fat. -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -124,18 +136,21 @@
                         android:orientation="vertical"
                         android:paddingStart="40dp">
 
+                        <!-- Mục carbs. -->
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical">
                             <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/bg_circle_green" />
                             <TextView android:id="@+id/tv_plan_label_carbs" android:layout_width="80dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="@string/carbs" android:textColor="@color/black" android:textStyle="bold" />
                             <TextView android:id="@+id/tv_plan_target_carbs" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--g" android:textColor="@color/black" android:textStyle="bold" />
                         </LinearLayout>
 
+                        <!-- Mục protein. -->
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical">
                             <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/bg_circle_green" />
                             <TextView android:id="@+id/tv_plan_label_protein" android:layout_width="80dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="@string/protein" android:textColor="@color/black" android:textStyle="bold" />
                             <TextView android:id="@+id/tv_plan_target_protein" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--g" android:textColor="@color/black" android:textStyle="bold" />
                         </LinearLayout>
 
+                        <!-- Mục fat. -->
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical">
                             <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/bg_circle_green" />
                             <TextView android:id="@+id/tv_plan_label_fat" android:layout_width="80dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="@string/fat" android:textColor="@color/black" android:textStyle="bold" />
@@ -145,7 +160,7 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Daily Nutrition Progress Card -->
+            <!-- Card hiển thị tiến trình dinh dưỡng hiện tại. -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -159,6 +174,7 @@
                     android:orientation="vertical"
                     android:padding="20dp">
 
+                    <!-- Tiêu đề card tiến trình. -->
                     <TextView
                         android:id="@+id/tv_plan_progress_label"
                         android:layout_width="wrap_content"
@@ -169,28 +185,28 @@
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
-                    <!-- Calories Progress -->
+                    <!-- Tiến trình calories. -->
                     <TextView android:id="@+id/tv_plan_label_calories" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/calories" android:textColor="@color/black" android:textStyle="bold" />
                     <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
                         <ProgressBar android:id="@+id/pb_plan_kcal" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="12dp" android:layout_toStartOf="@id/tv_plan_kcal_val" android:layout_marginEnd="12dp" android:layout_centerVertical="true" android:progressDrawable="@drawable/custom_progress_meal" />
                         <TextView android:id="@+id/tv_plan_kcal_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="--/--" android:textColor="@color/black" android:textSize="12sp" android:textStyle="bold" />
                     </RelativeLayout>
 
-                    <!-- Carbs Progress -->
+                    <!-- Tiến trình carbs. -->
                     <TextView android:id="@+id/tv_plan_label_carbs_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/carbs" android:textColor="@color/black" android:textStyle="bold" />
                     <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
                         <ProgressBar android:id="@+id/pb_plan_carbs" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="12dp" android:layout_toStartOf="@id/tv_plan_carbs_val" android:layout_marginEnd="12dp" android:layout_centerVertical="true" android:progressDrawable="@drawable/custom_progress_meal" />
                         <TextView android:id="@+id/tv_plan_carbs_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="--/--g" android:textColor="@color/black" android:textSize="12sp" android:textStyle="bold" />
                     </RelativeLayout>
 
-                    <!-- Protein Progress -->
+                    <!-- Tiến trình protein. -->
                     <TextView android:id="@+id/tv_plan_label_protein_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/protein" android:textColor="@color/black" android:textStyle="bold" />
                     <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
                         <ProgressBar android:id="@+id/pb_plan_protein" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="12dp" android:layout_toStartOf="@id/tv_plan_protein_val" android:layout_marginEnd="12dp" android:layout_centerVertical="true" android:progressDrawable="@drawable/custom_progress_meal" />
                         <TextView android:id="@+id/tv_plan_protein_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="--/--g" android:textColor="@color/black" android:textSize="12sp" android:textStyle="bold" />
                     </RelativeLayout>
 
-                    <!-- Fat Progress -->
+                    <!-- Tiến trình fat. -->
                     <TextView android:id="@+id/tv_plan_label_fat_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/fat" android:textColor="@color/black" android:textStyle="bold" />
                     <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
                         <ProgressBar android:id="@+id/pb_plan_fat" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="12dp" android:layout_toStartOf="@id/tv_plan_fat_val" android:layout_marginEnd="12dp" android:layout_centerVertical="true" android:progressDrawable="@drawable/custom_progress_meal" />

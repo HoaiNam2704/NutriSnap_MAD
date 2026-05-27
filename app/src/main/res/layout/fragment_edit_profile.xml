@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Màn hình chỉnh sửa thông tin cá nhân và avatar. -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
 
+    <!-- Header xanh ở phía trên. -->
     <RelativeLayout
         android:id="@+id/header_edit_profile"
         android:layout_width="match_parent"
@@ -12,6 +14,7 @@
         android:background="@color/primary_green"
         android:paddingTop="30dp">
 
+        <!-- Nút quay lại. -->
         <ImageView
             android:id="@+id/btn_back_edit_profile"
             android:layout_width="32dp"
@@ -22,6 +25,7 @@
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/white" />
 
+        <!-- Tiêu đề trang edit profile. -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -32,6 +36,7 @@
             android:textStyle="bold" />
     </RelativeLayout>
 
+    <!-- Cho phép cuộn khi form dài trên màn hình nhỏ. -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -39,18 +44,21 @@
         android:clipToPadding="false"
         android:paddingBottom="20dp">
 
+        <!-- Container dọc của toàn bộ form chỉnh sửa. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="25dp">
 
+            <!-- Khung avatar và nút đổi ảnh. -->
             <RelativeLayout
                 android:layout_width="140dp"
                 android:layout_height="140dp"
                 android:layout_gravity="center"
                 android:layout_marginTop="20dp">
 
+                <!-- Avatar tròn hiển thị ảnh hiện tại. -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="130dp"
                     android:layout_height="130dp"
@@ -59,6 +67,7 @@
                     app:cardElevation="0dp"
                     app:cardBackgroundColor="@color/primary_green_light">
 
+                    <!-- Ảnh avatar đang được chỉnh sửa. -->
                     <ImageView
                         android:id="@+id/img_edit_avatar"
                         android:layout_width="match_parent"
@@ -68,6 +77,7 @@
                         android:src="@drawable/img_avatar_placeholder" />
                 </androidx.cardview.widget.CardView>
 
+                <!-- Nút camera để đổi avatar. -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/btn_change_avatar"
                     android:layout_width="36dp"
@@ -79,6 +89,7 @@
                     app:cardCornerRadius="18dp"
                     app:cardElevation="2dp">
 
+                    <!-- Icon camera nhỏ ở góc avatar. -->
                     <ImageView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -88,7 +99,7 @@
                 </androidx.cardview.widget.CardView>
             </RelativeLayout>
 
-            <!-- Name -->
+            <!-- Trường nhập tên. -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -98,6 +109,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
+            <!-- Ô nhập tên người dùng. -->
             <EditText
                 android:id="@+id/edt_edit_name"
                 android:layout_width="match_parent"
@@ -110,7 +122,7 @@
                 android:textColor="@color/black"
                 android:textSize="14sp" />
 
-            <!-- Email -->
+            <!-- Trường email chỉ đọc / hiển thị. -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -120,6 +132,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
+            <!-- Ô email tài khoản. -->
             <EditText
                 android:id="@+id/edt_edit_email"
                 android:layout_width="match_parent"
@@ -132,7 +145,7 @@
                 android:textColor="@color/black"
                 android:textSize="14sp" />
 
-            <!-- Phone -->
+            <!-- Trường số điện thoại. -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -142,6 +155,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
+            <!-- Ô nhập số điện thoại. -->
             <EditText
                 android:id="@+id/edt_edit_phone"
                 android:layout_width="match_parent"
@@ -154,7 +168,7 @@
                 android:textColor="@color/black"
                 android:textSize="14sp" />
 
-            <!-- Weight -->
+            <!-- Trường cân nặng. -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -164,6 +178,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
+            <!-- Ô nhập cân nặng. -->
             <EditText
                 android:id="@+id/edt_edit_weight"
                 android:layout_width="match_parent"
@@ -176,7 +191,7 @@
                 android:textColor="@color/black"
                 android:textSize="14sp" />
 
-            <!-- Height -->
+            <!-- Trường chiều cao. -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -186,6 +201,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
+            <!-- Ô nhập chiều cao. -->
             <EditText
                 android:id="@+id/edt_edit_height"
                 android:layout_width="match_parent"
@@ -198,6 +214,7 @@
                 android:textColor="@color/black"
                 android:textSize="14sp" />
 
+            <!-- Nút lưu profile. -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btn_save_profile"
                 android:layout_width="match_parent"
